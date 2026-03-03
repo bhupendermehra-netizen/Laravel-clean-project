@@ -1,0 +1,315 @@
+/* Expertise Scroll Section Styles */
+/* Scoped under .expertise-section to avoid conflicts */
+
+.expertise-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.expertise-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px;
+    z-index: 2;
+}
+
+/* Parallax Background Layers */
+.parallax-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.layer-1 {
+    top: 0;
+    height: 100%;
+    background-image: radial-gradient(circle at 20% 20%, rgba(218, 243, 1, 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(218, 243, 1, 0.05) 0%, transparent 50%);
+}
+
+.layer-2 {
+    top: 20%;
+    height: 60%;
+    background-image: linear-gradient(45deg, rgba(218, 243, 1, 0.05) 25%, transparent 25%, transparent 50%, rgba(218, 243, 1, 0.05) 50%, rgba(218, 243, 1, 0.05) 75%, transparent 75%, transparent);
+    background-size: 50px 50px;
+    animation: float 20s ease-in-out infinite;
+}
+
+.layer-3 {
+    top: 40%;
+    height: 40%;
+    background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    animation: drift 15s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(20px); }
+}
+
+/* Section Heading */
+.expertise-heading {
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 3;
+}
+
+.expertise-heading h2 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 0;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    line-height: 1.2;
+}
+
+.heading-line {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #DAF301, #ffffff);
+    margin: 20px auto;
+    border-radius: 2px;
+    box-shadow: 0 0 20px rgba(218, 243, 1, 0.5);
+}
+
+/* Expertise Cards Grid */
+.expertise-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    position: relative;
+    z-index: 3;
+}
+
+.expertise-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    overflow: hidden;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.expertise-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(218, 243, 1, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(218, 243, 1, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Card Overlay */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(218, 243, 1, 0.1), rgba(255, 255, 255, 0));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Card Content */
+.card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #DAF301, #ffffff);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(218, 243, 1, 0.3);
+}
+
+.card-icon i {
+    font-size: 24px;
+    color: #000000;
+}
+
+.card-content h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.card-content p {
+    font-size: 1rem;
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Card Stats */
+.card-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.stat-item {
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(218, 243, 1, 0.1);
+    color: #DAF301;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 20px;
+    border: 1px solid rgba(218, 243, 1, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    background: #DAF301;
+    color: #000000;
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .expertise-container {
+        padding: 60px 20px;
+    }
+    
+    .expertise-heading h2 {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .expertise-cards {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .expertise-card {
+        padding: 30px 20px;
+        min-height: 250px;
+    }
+    
+    .card-content h3 {
+        font-size: 1.5rem;
+    }
+    
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+    }
+    
+    .card-icon i {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .expertise-heading h2 {
+        font-size: 2rem;
+    }
+    
+    .expertise-container {
+        padding: 40px 15px;
+    }
+    
+    .expertise-card {
+        padding: 25px 15px;
+    }
+}
+
+/* Performance Optimizations */
+.expertise-card,
+.parallax-layer,
+.card-overlay {
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0);
+}
+
+.expertise-section {
+    contain: layout style paint;
+}
+
+/* Smooth scroll container override for this section */
+.expertise-section * {
+    scroll-behavior: auto !important;
+}
+
+/* Accessibility improvements */
+.expertise-card:focus {
+    outline: 2px solid #DAF301;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .expertise-card {
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .stat-item {
+        background: #ffffff;
+        color: #000000;
+        border-color: #ffffff;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .expertise-card,
+    .card-overlay,
+    .stat-item,
+    .parallax-layer {
+        transition: none !important;
+        animation: none !important;
+    }
+    
+    .expertise-card:hover {
+        transform: none;
+    }
+    
+    .expertise-heading h2 {
+        animation: none !important;
+    }
+}
